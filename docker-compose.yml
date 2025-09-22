@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: .
+    container_name: telegram-bot
+    restart: unless-stopped
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://openai.api.proxyapi.ru/v1}
+    env_file:
+      - .env
+    volumes:
+      # Монтируем директорию для логов (опционально)
+      - ./logs:/app/logs
+    networks:
+      - bot-network
+
+networks:
+  bot-network:
+    driver: bridge
+
+# Для использования с Docker Hub
+# services:
+#   telegram-bot:
+#     image: your-username/telegram-bot:latest
+#     container_name: telegram-bot
+#     restart: unless-stopped
+#     environment:
+#       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+#       - OPENAI_API_KEY=${OPENAI_API_KEY}
+#       - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://openai.api.proxyapi.ru/v1}
+#     env_file:
+#       - .env
+#     volumes:
+#       - ./logs:/app/logs
+#     networks:
+#       - bot-network

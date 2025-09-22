@@ -1,0 +1,15 @@
+# Telegram Bot Token
+TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
+
+# OpenAI API Key
+OPENAI_API_KEY=your_openai_api_key_here
+
+# OpenAI Base URL (optional, defaults to official OpenAI)
+OPENAI_BASE_URL=https://openai.api.proxyapi.ru/v1
+
+# Better Stack Telemetry (optional)
+BETTER_STACK_TOKEN=your_better_stack_token_here
+BETTER_STACK_SOURCE=your_better_stack_source_here
+
+# Telegram Chat ID for memory monitoring notifications
+TELEGRAM_CHAT_ID=your_chat_id_here
